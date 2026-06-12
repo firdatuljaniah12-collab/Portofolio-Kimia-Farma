@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firdatul Janiah – Talent Acquisition Intern | Kimia Farma</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:    #006B3F;
+  --green2:   #008C52;
+  --green3:   #00A862;
+  --lime:     #4CAF50;
+  --teal:     #00796B;
+  --gold:     #B8860B;
+  --gold2:    #D4A843;
+  --cream:    #F5F9F6;
+  --paper:    #EBF3EE;
+  --ink:      #0D1F14;
+  --muted:    #4A6358;
+  --border:   rgba(0,107,63,0.14);
+  --white:    #FFFFFF;
+  --red-kf:   #C0392B;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+
+/* BG texture */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(0,107,63,0.07) 0%,transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(0,168,98,0.05) 0%,transparent 45%);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(0,107,63,0.97);backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:58px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.nav-brand{display:flex;align-items:center;gap:0.75rem;text-decoration:none;}
+.nav-mono{
+  font-family:'JetBrains Mono',monospace;font-size:0.82rem;font-weight:500;
+  color:rgba(255,255,255,0.9);letter-spacing:0.04em;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.nav-pill{background:var(--gold2);color:var(--ink);font-size:0.63rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;padding:0.22rem 0.7rem;border-radius:100px;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;position:relative;z-index:1;overflow:hidden;
+  background:linear-gradient(150deg,#003D24 0%,#005C38 40%,#006B3F 70%,#004D2C 100%);
+  display:flex;align-items:center;
+}
+.hero-pattern{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(60deg,transparent,transparent 80px,rgba(255,255,255,0.025) 80px,rgba(255,255,255,0.025) 81px),
+    repeating-linear-gradient(-60deg,transparent,transparent 80px,rgba(255,255,255,0.015) 80px,rgba(255,255,255,0.015) 81px);
+  pointer-events:none;
+}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none;}
+.hero-orb.a{width:500px;height:500px;top:-120px;right:-80px;background:radial-gradient(circle,rgba(0,168,98,0.18) 0%,transparent 70%);}
+.hero-orb.b{width:320px;height:320px;bottom:-60px;left:120px;background:radial-gradient(circle,rgba(212,168,67,0.12) 0%,transparent 70%);}
+
+.hero-inner{
+  max-width:1120px;margin:0 auto;padding:0 3rem;
+  display:grid;grid-template-columns:1fr 400px;gap:4rem;align-items:center;
+  position:relative;z-index:1;width:100%;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  border:1px solid rgba(255,255,255,0.2);border-radius:100px;
+  padding:0.3rem 1rem;font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.7);margin-bottom:1.6rem;
+}
+.hero-eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--gold2);display:inline-block;animation:pulseAnim 2s ease infinite;}
+@keyframes pulseAnim{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.7);}}
+.hero-label{font-size:0.7rem;font-weight:800;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold2);margin-bottom:0.5rem;}
+h1.htitle{
+  font-family:'Playfair Display',serif;font-size:4rem;line-height:1.04;font-weight:700;color:#fff;
+  margin-bottom:0.4rem;
+}
+h1.htitle em{color:var(--gold2);font-style:italic;}
+.hero-role{font-size:0.85rem;color:rgba(255,255,255,0.5);letter-spacing:0.07em;margin-bottom:1.6rem;}
+.hero-desc{font-size:0.98rem;line-height:1.82;color:rgba(255,255,255,0.74);max-width:500px;margin-bottom:2.2rem;font-weight:300;}
+.hero-desc strong{color:var(--gold2);font-weight:700;}
+.hbtns{display:flex;gap:1rem;flex-wrap:wrap;}
+.hbtn-p{background:var(--gold2);color:var(--ink);font-size:0.73rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:0.8rem 1.8rem;text-decoration:none;border-radius:4px;transition:transform .15s,background .2s;}
+.hbtn-p:hover{background:#E8C255;transform:translateY(-1px);}
+.hbtn-s{border:1.5px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);font-size:0.73rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.8rem 1.8rem;text-decoration:none;border-radius:4px;transition:transform .15s,border-color .2s;}
+.hbtn-s:hover{border-color:#fff;color:#fff;transform:translateY(-1px);}
+
+/* Hero right card */
+.hero-card{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  border-radius:10px;padding:2rem;backdrop-filter:blur(10px);
+}
+.hc-label{font-size:0.62rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:1.4rem;}
+.kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:1.4rem;}
+.kpi{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:0.9rem;text-align:center;}
+.kv{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:#fff;display:block;line-height:1;}
+.kl{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:0.25rem;}
+.hc-certs{display:flex;flex-direction:column;gap:0.45rem;}
+.hcc{display:flex;align-items:center;gap:0.55rem;font-size:0.76rem;color:rgba(255,255,255,0.65);}
+.hcc-dot{width:5px;height:5px;border-radius:50%;background:var(--gold2);flex-shrink:0;}
+
+/* ── SECTION BASICS ── */
+section{position:relative;z-index:1;}
+.container{max-width:1120px;margin:0 auto;padding:0 3rem;}
+.eye{font-size:0.66rem;font-weight:800;letter-spacing:0.22em;text-transform:uppercase;color:var(--green);display:block;margin-bottom:0.45rem;}
+.stitle{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:0.5rem;}
+.stitle em{color:var(--green2);font-style:italic;}
+.sbar{width:36px;height:3px;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:2px;margin-bottom:2.5rem;}
+.sc{text-align:center;}.sc .sbar{margin:0 auto 2.5rem;}
+
+/* ── WHY ME ── */
+.whyme{padding:5.5rem 0;background:var(--paper);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.wcard{
+  background:var(--white);border:1px solid var(--border);border-radius:8px;
+  padding:1.8rem;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.wcard:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,107,63,0.1);}
+.wcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--lime));}
+.wcard-num{font-family:'JetBrains Mono',monospace;font-size:0.62rem;font-weight:500;color:var(--green3);letter-spacing:0.14em;margin-bottom:0.7rem;display:block;}
+.wcard h3{font-size:0.95rem;font-weight:700;color:var(--ink);margin-bottom:0.6rem;}
+.wcard-jd{font-size:0.73rem;background:rgba(0,107,63,0.07);color:var(--green);border-radius:3px;padding:0.45rem 0.7rem;margin-bottom:0.75rem;line-height:1.5;border-left:2px solid var(--green);}
+.wcard p{font-size:0.83rem;line-height:1.72;color:var(--muted);}
+
+/* ── PROJECTS ── */
+.projects{padding:5.5rem 0;background:var(--cream);}
+.proj-intro{max-width:660px;font-size:0.92rem;line-height:1.82;color:var(--muted);margin-bottom:3rem;}
+.proj-intro em{color:var(--green2);font-style:normal;font-weight:700;}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.pcard{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,107,63,0.1);}
+.pcard.wide{grid-column:1/-1;}
+.pcard-head{padding:1.6rem 1.8rem 1.3rem;border-bottom:1px solid var(--border);}
+.ptag{display:inline-block;font-size:0.6rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;padding:0.2rem 0.65rem;border-radius:100px;margin-bottom:0.75rem;}
+.pt-ta{background:rgba(0,107,63,0.1);color:var(--green);}
+.pt-admin{background:rgba(0,121,107,0.1);color:var(--teal);}
+.pt-data{background:rgba(184,134,11,0.1);color:var(--gold);}
+.pt-mod{background:rgba(76,175,80,0.1);color:#2E7D32;}
+.pcard h3{font-size:1.02rem;font-weight:700;color:var(--ink);margin-bottom:0.25rem;}
+.pmeta{font-size:0.7rem;color:var(--muted);margin-bottom:0.6rem;}
+.pcard .pcard-head p{font-size:0.84rem;line-height:1.72;color:var(--muted);}
+.pcard-body{padding:1.4rem 1.8rem;}
+
+/* visual: funnel */
+.funnel{margin-bottom:1rem;}
+.funnel-step{
+  display:flex;align-items:center;gap:0.8rem;margin-bottom:0.5rem;
+}
+.funnel-bar-wrap{flex:1;position:relative;height:32px;}
+.funnel-bar{
+  height:100%;border-radius:4px;
+  display:flex;align-items:center;padding:0 0.8rem;
+  font-size:0.74rem;font-weight:600;color:#fff;
+  white-space:nowrap;
+}
+.funnel-count{font-size:0.72rem;font-weight:700;color:var(--ink);min-width:50px;text-align:right;flex-shrink:0;}
+
+/* visual: table */
+.vtable{width:100%;border-collapse:collapse;font-size:0.75rem;margin-bottom:1rem;}
+.vtable th{background:rgba(0,107,63,0.08);color:var(--green);font-weight:700;font-size:0.67rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.5rem 0.7rem;text-align:left;border-bottom:2px solid var(--border);}
+.vtable td{padding:0.42rem 0.7rem;border-bottom:1px solid var(--border);color:var(--ink);}
+.vtable tr:last-child td{border-bottom:none;}
+.sbadge{display:inline-block;font-size:0.63rem;font-weight:800;padding:0.15rem 0.5rem;border-radius:100px;}
+.s1{background:rgba(0,107,63,0.1);color:var(--green);}
+.s2{background:rgba(184,134,11,0.1);color:var(--gold);}
+.s3{background:rgba(0,121,107,0.1);color:var(--teal);}
+.s4{background:rgba(192,57,43,0.08);color:var(--red-kf);}
+
+/* visual: bar */
+.barchart{margin-bottom:1rem;}
+.brow{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.65rem;}
+.blabel{font-size:0.73rem;color:var(--muted);width:130px;flex-shrink:0;line-height:1.3;}
+.btrack{flex:1;height:9px;background:var(--paper);border-radius:100px;overflow:hidden;}
+.bfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--green),var(--lime));}
+.bval{font-size:0.7rem;font-weight:700;color:var(--ink);width:40px;text-align:right;flex-shrink:0;}
+
+/* visual: checklist */
+.cklist{list-style:none;}
+.cklist li{display:flex;align-items:flex-start;gap:0.6rem;font-size:0.83rem;line-height:1.55;color:var(--muted);margin-bottom:0.55rem;}
+.ck{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--lime));display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:0.6rem;color:#fff;font-weight:800;}
+
+/* visual: timeline */
+.tline{position:relative;padding-left:1.5rem;}
+.tline::before{content:'';position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:linear-gradient(to bottom,var(--green),var(--lime));}
+.ti{position:relative;margin-bottom:1rem;}
+.ti::before{content:'';position:absolute;left:-1.5rem;top:5px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid var(--cream);}
+.ti:last-child{margin-bottom:0;}
+.tiw{font-size:0.63rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--green);margin-bottom:0.15rem;}
+.tit{font-size:0.82rem;line-height:1.5;color:var(--muted);}
+
+/* visual: donut */
+.donut-wrap{display:flex;align-items:center;gap:1.4rem;margin-bottom:1rem;}
+.donut{position:relative;width:90px;height:90px;flex-shrink:0;}
+.donut svg{transform:rotate(-90deg);}
+.dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.dp{font-size:1.05rem;font-weight:700;color:var(--ink);line-height:1;}
+.dl2{font-size:0.58rem;color:var(--muted);text-align:center;margin-top:2px;}
+.dleg{flex:1;}
+.dli{display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--muted);margin-bottom:0.42rem;}
+.dld{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+
+/* outcomes row */
+.outcomes{display:flex;gap:0.9rem;flex-wrap:wrap;margin-top:1rem;}
+.oc{background:rgba(0,107,63,0.07);border:1px solid rgba(0,107,63,0.15);border-radius:5px;padding:0.55rem 0.85rem;text-align:center;}
+.ov{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--green);display:block;line-height:1;}
+.ol{font-size:0.62rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--muted);margin-top:0.15rem;}
+
+/* wide project: 3 col */
+.wide3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2rem;}
+
+/* ── EXPERIENCE ── */
+.experience{padding:5.5rem 0;background:var(--paper);}
+.explist{max-width:840px;}
+.eitem{display:grid;grid-template-columns:155px 1fr;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--border);}
+.eitem:last-child{border-bottom:none;}
+.eperiod{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--green);line-height:1.5;text-align:right;padding-top:2px;}
+.erole{font-size:0.98rem;font-weight:700;color:var(--ink);margin-bottom:0.15rem;}
+.ecomp{font-size:0.76rem;color:var(--green2);font-weight:700;letter-spacing:0.03em;margin-bottom:0.6rem;}
+.edesc{font-size:0.84rem;line-height:1.78;color:var(--muted);}
+.etags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.7rem;}
+.etag{font-size:0.63rem;font-weight:700;letter-spacing:0.06em;padding:0.2rem 0.55rem;border-radius:100px;background:rgba(0,107,63,0.07);border:1px solid rgba(0,107,63,0.15);color:var(--green);}
+
+/* ── SKILLS ── */
+.skills-sec{
+  padding:5rem 0;
+  background:linear-gradient(150deg,#003D24,#005C38,#006B3F);
+  color:#fff;position:relative;overflow:hidden;
+}
+.skills-sec::before{
+  content:'';position:absolute;right:-8rem;top:-8rem;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,168,98,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.skills-sec .stitle{color:#fff;}
+.skills-sec .eye{color:var(--gold2);}
+.skgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative;z-index:1;}
+.skgroup h4{font-size:0.63rem;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.1);}
+.skrow{margin-bottom:0.75rem;}
+.sktop{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.28rem;}
+.sklbl{font-size:0.77rem;color:rgba(255,255,255,0.75);}
+.skpct{font-size:0.67rem;font-weight:700;color:var(--gold2);}
+.sktrack{height:4px;background:rgba(255,255,255,0.1);border-radius:100px;overflow:hidden;}
+.skfill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--green3),var(--lime));}
+
+/* ── CERTS ── */
+.certs{padding:4.5rem 0;background:var(--cream);}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.certcard{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:1.2rem;display:flex;align-items:flex-start;gap:0.8rem;transition:box-shadow .2s;}
+.certcard:hover{box-shadow:0 4px 16px rgba(0,107,63,0.1);}
+.certicon{width:38px;height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0;}
+.ci-g{background:rgba(0,107,63,0.1);}
+.ci-t{background:rgba(0,121,107,0.1);}
+.ci-gold{background:rgba(184,134,11,0.1);}
+.certcard h4{font-size:0.82rem;font-weight:700;color:var(--ink);margin-bottom:0.1rem;line-height:1.35;}
+.certcard p{font-size:0.71rem;color:var(--muted);}
+
+/* ── CONTACT ── */
+.contact{padding:5rem 0;background:var(--paper);}
+.ctinner{
+  max-width:580px;margin:0 auto;text-align:center;
+  background:linear-gradient(145deg,#003D24,#006B3F);
+  border-radius:12px;padding:3.5rem;position:relative;overflow:hidden;color:#fff;
+}
+.ctinner::before{
+  content:'';position:absolute;width:350px;height:350px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,168,98,0.2) 0%,transparent 70%);
+  bottom:-80px;right:-60px;pointer-events:none;
+}
+.ctinner h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:0.45rem;color:#fff;}
+.ctinner p{color:rgba(255,255,255,0.55);font-size:0.88rem;margin-bottom:2rem;}
+.ctlinks{list-style:none;display:flex;flex-direction:column;gap:0.7rem;position:relative;z-index:1;}
+.ctlinks a{display:flex;align-items:center;justify-content:center;gap:0.6rem;font-size:0.88rem;color:rgba(255,255,255,0.8);text-decoration:none;padding:0.72rem;border-radius:5px;border:1px solid rgba(255,255,255,0.12);transition:background .2s,color .2s;}
+.ctlinks a:hover{background:rgba(255,255,255,0.08);color:#fff;}
+
+/* ── FOOTER ── */
+footer{background:#002517;color:rgba(255,255,255,0.35);text-align:center;padding:1.8rem;font-size:0.73rem;letter-spacing:0.05em;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero-inner .hero-left>*{animation:fadeUp .65s ease both;}
+.hero-eyebrow{animation-delay:.05s;}
+.hero-label{animation-delay:.1s;}
+h1.htitle{animation-delay:.15s;}
+.hero-role{animation-delay:.2s;}
+.hero-desc{animation-delay:.25s;}
+.hbtns{animation-delay:.3s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;}.hero-card{display:none;}
+  h1.htitle{font-size:3rem;}
+  .why-grid,.proj-grid,.wide3,.skgrid,.cert-grid{grid-template-columns:1fr 1fr;}
+  .pcard.wide{grid-column:auto;}
+  .container,.hero-inner{padding:0 1.5rem;}
+  nav{padding:0 1.5rem;}.nav-links{display:none;}
+  .eitem{grid-template-columns:1fr;gap:0.4rem;}.eperiod{text-align:left;}
+}
+@media(max-width:600px){
+  .why-grid,.proj-grid,.wide3,.skgrid,.cert-grid{grid-template-columns:1fr;}
+  h1.htitle{font-size:2.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <span class="nav-mono">FJ · Portfolio</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#whyme">Kesesuaian</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <span class="nav-pill">TA Intern Kimia Farma</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-orb a"></div>
+  <div class="hero-orb b"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span class="pulse"></span> Kandidat Magang · PT Kimia Farma Tbk</div>
+      <p class="hero-label">Talent Acquisition Intern Application</p>
+      <h1 class="htitle">Firdatul<br><em>Janiah</em></h1>
+      <p class="hero-role">Psikologi UPH · IPK 3.64 · Bersertifikat Talent Acquisition (HRCI) · Jakarta Selatan</p>
+      <p class="hero-desc">
+        Mahasiswi aktif Psikologi dengan <strong>3+ tahun pengalaman nyata</strong> dalam pengelolaan data, administrasi, dan koordinasi multi-pihak. Memiliki pengetahuan <strong>end-to-end rekrutmen</strong> yang diperkuat sertifikasi HRCI — siap mendukung proses Talent Acquisition Kimia Farma dari open vacancy hingga pengelolaan basis data kandidat.
+      </p>
+      <div class="hbtns">
+        <a href="#projects" class="hbtn-p">Lihat Dummy Projects →</a>
+        <a href="#contact" class="hbtn-s">Hubungi Saya</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <p class="hc-label">📋 Profil Singkat</p>
+        <div class="kpi-row">
+          <div class="kpi"><span class="kv">3.64</span><span class="kl">IPK Aktif</span></div>
+          <div class="kpi"><span class="kv">2.200+</span><span class="kl">Records Dikelola</span></div>
+          <div class="kpi"><span class="kv">C2</span><span class="kl">English EF SET</span></div>
+          <div class="kpi"><span class="kv">3+</span><span class="kl">Thn Pengalaman</span></div>
+        </div>
+        <div class="hc-certs">
+          <div class="hcc"><span class="hcc-dot"></span>Talent Acquisition — HRCI/Coursera (2026)</div>
+          <div class="hcc"><span class="hcc-dot"></span>Diversity & Inclusion — ADP/Coursera (2026)</div>
+          <div class="hcc"><span class="hcc-dot"></span>Data Analyst — Digitalent Kominfo (2022)</div>
+          <div class="hcc"><span class="hcc-dot"></span>Bersedia WFO · Jakarta Pusat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="whyme" id="whyme">
+  <div class="container">
+    <div class="sc">
+      <span class="eye">Kesesuaian Kandidat</span>
+      <h2 class="stitle">Job Description vs <em>Pengalaman Saya</em></h2>
+      <div class="sbar"></div>
+    </div>
+    <div class="why-grid">
+      <div class="wcard">
+        <span class="wcard-num">JD 01 · Rekrutmen & Seleksi</span>
+        <h3>Open Vacancy → Manajemen Pelamar → Undangan Seleksi</h3>
+        <div class="wcard-jd">"Mendukung proses rekrutmen dan seleksi karyawan mulai dari open vacancy, manajemen data pelamar, dan pengiriman undangan seleksi kepada kandidat."</div>
+        <p>Di OpportuNest × Samsung, saya terlibat langsung dalam proses open vacancy platform Xtrenship — mengelola dokumentasi pelamar lintas kohort di Google Sheets dan mengkoordinasikan komunikasi dengan kandidat. Diperkuat sertifikasi Talent Acquisition HRCI yang mencakup end-to-end recruitment lifecycle.</p>
+      </div>
+      <div class="wcard">
+        <span class="wcard-num">JD 02 · Dukungan Administratif</span>
+        <h3>Pengelolaan Dokumen, Laporan & Pengaturan Kegiatan Rekrutmen</h3>
+        <div class="wcard-jd">"Memberikan dukungan administratif untuk kebutuhan departemen perekrutan, seperti pengelolaan dokumen, pembuatan laporan, dan pengaturan kegiatan perekrutan."</div>
+        <p>Selama 3+ tahun di Pertamina LPG Agent dan sebagai PA untuk keluarga ekspat, saya memelihara standar pengarsipan dokumen dan pembuatan laporan operasional harian, mingguan, bulanan di Excel — disiplin yang langsung transferable ke admin departemen rekrutmen.</p>
+      </div>
+      <div class="wcard">
+        <span class="wcard-num">JD 03 · Moderasi Seleksi</span>
+        <h3>Memoderatori & Mendampingi Setiap Proses Seleksi</h3>
+        <div class="wcard-jd">"Memoderatori dan mendampingi setiap proses seleksi."</div>
+        <p>Sebagai Y20 Local Ambassador saya mengorganisir dan memoderasi webinar serta kegiatan komunitas nasional. Di kampanye Keren Tanpa Plastik, saya mengelola registrasi dan koordinasi lapangan 1.325+ peserta. Background Psikologi — Psikometri dan Asesmen — memberi fondasi ilmiah untuk mendampingi proses seleksi secara profesional.</p>
+      </div>
+      <div class="wcard">
+        <span class="wcard-num">JD 04 · Database Kandidat</span>
+        <h3>Mengelola & Memelihara Basis Data Kandidat</h3>
+        <div class="wcard-jd">"Mengelola dan memelihara basis data kandidat, termasuk pembaruan informasi dan dokumentasi terkait."</div>
+        <p>Pengalaman paling langsung: 2+ tahun mengelola database pelanggan 2.200+ entries di Pertamina, memastikan akurasi dan pembaruan data secara konsisten. Di kampanye Keren Tanpa Plastik, saya memelihara data 1.325+ peserta via Google Sheets. Ini bukan kemampuan baru — ini adalah kebiasaan harian saya.</p>
+      </div>
+      <div class="wcard">
+        <span class="wcard-num">Req 01 · Psikologi Aktif</span>
+        <h3>Mahasiswi Aktif Jurusan Psikologi</h3>
+        <div class="wcard-jd">"Mahasiswa/i aktif jurusan Psikologi."</div>
+        <p>Mahasiswi aktif Psikologi UPH angkatan 2024 dengan IPK 3.64. Mata kuliah relevan: Psikologi I&O, MSDM, Psikometri, Asesmen Psikologi, Perilaku Organisasi — memberikan fondasi teoritis langsung untuk memahami dan mengeksekusi proses seleksi secara ilmiah, bukan sekadar administratif.</p>
+      </div>
+      <div class="wcard">
+        <span class="wcard-num">Req 02 · Tools & Karakter</span>
+        <h3>Google Workspace + MS Office + Komunikatif, Teliti, Inisiatif</h3>
+        <div class="wcard-jd">"Menguasai Google Workspace dan MS Office. Komunikatif, adaptif, inisiatif, teliti, daya analisa baik, kerjasama tim."</div>
+        <p>Mahir Google Drive, Docs, Sheets, dan Excel (pivot, VLOOKUP, laporan). Sertifikasi Data Analyst Kominfo & Business Intelligence Binar. Karakter komunikatif & adaptif dibuktikan 17 bulan berkomunikasi profesional harian dalam Bahasa Inggris C2. Teliti dibuktikan akurasi 2.200+ records tanpa error signifikan selama 2+ tahun.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <span class="eye">Dummy Projects</span>
+    <h2 class="stitle">Proyek Simulasi <em>Talent Acquisition</em></h2>
+    <div class="sbar"></div>
+    <p class="proj-intro">
+      Lima proyek simulasi yang menggambarkan cara kerja saya sebagai <em>TA Intern di Kimia Farma</em>. Bukan pengalaman kerja nyata, melainkan demonstrasi pemahaman saya terhadap proses rekrutmen end-to-end — dari open vacancy hingga laporan akhir seleksi.
+    </p>
+
+    <div class="proj-grid">
+
+      <!-- P1: OPEN VACANCY & ALUR REKRUTMEN -->
+      <div class="pcard">
+        <div class="pcard-head">
+          <span class="ptag pt-ta">Talent Acquisition · End-to-End</span>
+          <h3>Proyek 1: Pengelolaan Open Vacancy & Alur Rekrutmen</h3>
+          <p class="pmeta">Simulasi · Posisi: Staff Apotek & Tenaga Kesehatan · Tools: Google Forms, Sheets, Docs</p>
+          <p>Merancang dan mengelola seluruh alur rekrutmen untuk dua posisi — dari penyusunan job posting hingga pengiriman undangan wawancara kepada kandidat shortlist.</p>
+        </div>
+        <div class="pcard-body">
+          <p style="font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:.85rem;">Funnel Rekrutmen Posisi Staff Apotek</p>
+          <div class="funnel">
+            <div class="funnel-step">
+              <div class="funnel-bar-wrap">
+                <div class="funnel-bar" style="width:100%;background:var(--green);">📢 Open Vacancy</div>
+              </div>
+              <span class="funnel-count">147 Pelamar</span>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-bar-wrap">
+                <div class="funnel-bar" style="width:82%;background:#008C52;">📋 Screening CV</div>
+              </div>
+              <span class="funnel-count">62 Lolos</span>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-bar-wrap">
+                <div class="funnel-bar" style="width:55%;background:#00A862;">✉️ Undangan Tes</div>
+              </div>
+              <span class="funnel-count">35 Diundang</span>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-bar-wrap">
+                <div class="funnel-bar" style="width:30%;background:var(--teal);">🎤 Interview</div>
+              </div>
+              <span class="funnel-count">18 Interview</span>
+            </div>
+            <div class="funnel-step">
+              <div class="funnel-bar-wrap">
+                <div class="funnel-bar" style="width:12%;background:var(--gold);">🏆 Offer</div>
+              </div>
+              <span class="funnel-count">5 Diterima</span>
+            </div>
+          </div>
+          <div class="outcomes">
+            <div class="oc"><span class="ov">147</span><span class="ol">Total Pelamar</span></div>
+            <div class="oc"><span class="ov">3,4 hr</span><span class="ol">Time-to-Screen</span></div>
+            <div class="oc"><span class="ov">100%</span><span class="ol">Undangan Terkirim</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P2: DATABASE KANDIDAT -->
+      <div class="pcard">
+        <div class="pcard-head">
+          <span class="ptag pt-data">Data Management · Kandidat</span>
+          <h3>Proyek 2: Pengelolaan & Pemeliharaan Basis Data Kandidat</h3>
+          <p class="pmeta">Simulasi · Scope: 80 kandidat aktif · Tools: Google Sheets, Excel</p>
+          <p>Membangun sistem basis data kandidat yang terstruktur — dengan validasi kelengkapan data, status seleksi real-time, dan sistem peringatan untuk follow-up yang tertunda.</p>
+        </div>
+        <div class="pcard-body">
+          <p style="font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:.85rem;">Sample: Tracker Status Kandidat</p>
+          <table class="vtable">
+            <thead>
+              <tr><th>ID</th><th>Posisi</th><th>Tahap</th><th>Status</th><th>Deadline</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>KF-024</td><td>Analis Lab</td><td>Interview HRD</td><td><span class="sbadge s1">On Track</span></td><td>15 Jul</td></tr>
+              <tr><td>KF-031</td><td>Staff Apotek</td><td>Tes Psikologi</td><td><span class="sbadge s2">Pending Dok</span></td><td>12 Jul</td></tr>
+              <tr><td>KF-038</td><td>IT Support</td><td>Screening CV</td><td><span class="sbadge s1">On Track</span></td><td>18 Jul</td></tr>
+              <tr><td>KF-042</td><td>Analis Lab</td><td>Interview User</td><td><span class="sbadge s3">Dijadwalkan</span></td><td>20 Jul</td></tr>
+              <tr><td>KF-051</td><td>Staff Apotek</td><td>Offering</td><td><span class="sbadge s4">Perlu FU</span></td><td>10 Jul</td></tr>
+            </tbody>
+          </table>
+          <div class="outcomes">
+            <div class="oc"><span class="ov">80</span><span class="ol">Kandidat Aktif</span></div>
+            <div class="oc"><span class="ov">98%</span><span class="ol">Akurasi Data</span></div>
+            <div class="oc"><span class="ov">0</span><span class="ol">FU Terlewat</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P3: ADMIN REKRUTMEN -->
+      <div class="pcard">
+        <div class="pcard-head">
+          <span class="ptag pt-admin">Administrasi · Rekrutmen</span>
+          <h3>Proyek 3: Laporan Bulanan & Dokumentasi Rekrutmen</h3>
+          <p class="pmeta">Simulasi · Periode: 1 bulan · Format: Excel Dashboard + Word Report</p>
+          <p>Menyusun laporan rekrutmen bulanan yang komprehensif untuk manajemen — mencakup progress per posisi, sumber kandidat terbaik, dan analisis time-to-hire.</p>
+        </div>
+        <div class="pcard-body">
+          <p style="font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:.85rem;">Sumber Pelamar Terbaik (Bulan Juli)</p>
+          <div class="barchart">
+            <div class="brow"><span class="blabel">LinkedIn</span><div class="btrack"><div class="bfill" style="width:82%"></div></div><span class="bval">82%</span></div>
+            <div class="brow"><span class="blabel">Jobstreet</span><div class="btrack"><div class="bfill" style="width:68%"></div></div><span class="bval">68%</span></div>
+            <div class="brow"><span class="blabel">Kalibrr</span><div class="btrack"><div class="bfill" style="width:55%"></div></div><span class="bval">55%</span></div>
+            <div class="brow"><span class="blabel">Referral Internal</span><div class="btrack"><div class="bfill" style="width:90%"></div></div><span class="bval">90%</span></div>
+            <div class="brow"><span class="blabel">Glints</span><div class="btrack"><div class="bfill" style="width:42%"></div></div><span class="bval">42%</span></div>
+          </div>
+          <div class="outcomes">
+            <div class="oc"><span class="ov">4</span><span class="ol">Posisi Direkap</span></div>
+            <div class="oc"><span class="ov">12 hr</span><span class="ol">Avg Time-to-Hire</span></div>
+            <div class="oc"><span class="ov">Word</span><span class="ol">Format Laporan</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P4: MODERASI SELEKSI -->
+      <div class="pcard">
+        <div class="pcard-head">
+          <span class="ptag pt-mod">Moderasi · Seleksi</span>
+          <h3>Proyek 4: SOP Moderasi & Pendampingan Proses Seleksi</h3>
+          <p class="pmeta">Simulasi · Format: SOP Word + Checklist Google Sheets · Scope: Tes Tertulis & FGD</p>
+          <p>Merancang SOP dan checklist terstruktur untuk moderasi proses seleksi — memastikan setiap sesi berjalan tertib, tepat waktu, dan sesuai standar Kimia Farma.</p>
+        </div>
+        <div class="pcard-body">
+          <p style="font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:.85rem;">Checklist Moderasi Sesi Seleksi</p>
+          <ul class="cklist">
+            <li><span class="ck">✓</span>H-3: Kirim undangan + info teknis seleksi via email & WhatsApp</li>
+            <li><span class="ck">✓</span>H-1: Konfirmasi kehadiran kandidat, siapkan daftar hadir & nametag</li>
+            <li><span class="ck">✓</span>H-0 (sebelum sesi): Persiapan ruangan, absensi, briefing kandidat</li>
+            <li><span class="ck">✓</span>Selama sesi: Moderasi, pantau waktu, dokumentasi kehadiran & kendala</li>
+            <li><span class="ck">✓</span>Pasca sesi: Update status kandidat di database, arsip dokumen seleksi</li>
+            <li><span class="ck">✓</span>Koordinasi hasil seleksi dengan assessor untuk tahap berikutnya</li>
+          </ul>
+          <div class="outcomes">
+            <div class="oc"><span class="ov">6</span><span class="ol">Langkah SOP</span></div>
+            <div class="oc"><span class="ov">0</span><span class="ol">Sesi Tidak Tertib</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P5: RENCANA KERJA (WIDE) -->
+      <div class="pcard wide">
+        <div class="pcard-head">
+          <span class="ptag pt-ta">Rencana Kerja · 6 Bulan</span>
+          <h3>Proyek 5: Rencana Kontribusi 180 Hari sebagai TA Intern Kimia Farma</h3>
+          <p class="pmeta">Internship Plan · Jakarta Pusat · Jan – Jun 2026 (contoh periode)</p>
+          <p>Gambaran bagaimana saya akan memberikan nilai nyata dalam 6 bulan magang — dari adaptasi sistem di bulan pertama hingga kemandirian penuh mengelola siklus rekrutmen dan menyerahkan dokumentasi terstruktur.</p>
+        </div>
+        <div class="pcard-body">
+          <div class="wide3">
+            <div>
+              <p style="font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:1rem;">Bulan 1–2 · Orientasi & Adaptasi</p>
+              <div class="tline">
+                <div class="ti"><div class="tiw">Minggu 1–2</div><div class="tit">Pahami sistem ATS/HRIS Kimia Farma, alur dokumen, dan standar kualitas data departemen TA</div></div>
+                <div class="ti"><div class="tiw">Minggu 3–4</div><div class="tit">Mulai mengelola data pelamar masuk harian dengan supervisi — input, validasi, dan update status</div></div>
+                <div class="ti"><div class="tiw">Bulan 2</div><div class="tit">Mandiri mengirim undangan seleksi, konfirmasi kehadiran, dan memperbarui tracker kandidat harian</div></div>
+              </div>
+            </div>
+            <div>
+              <p style="font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;">Bulan 3–4 · Kontribusi Aktif</p>
+              <div class="tline">
+                <div class="ti"><div class="tiw">Bulan 3</div><div class="tit">Mendampingi dan memoderasi sesi tes & FGD; menyiapkan ruangan, absensi, dan koordinasi assessor</div></div>
+                <div class="ti"><div class="tiw">Bulan 4 (Awal)</div><div class="tit">Menyusun laporan rekrutmen bulanan pertama secara mandiri — analisis sumber pelamar dan time-to-hire</div></div>
+                <div class="ti"><div class="tiw">Bulan 4 (Akhir)</div><div class="tit">Proyek admin: audit dan standardisasi folder dokumentasi rekrutmen lama yang belum terstruktur</div></div>
+              </div>
+            </div>
+            <div>
+              <p style="font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">Bulan 5–6 · Mandiri & Deliverable</p>
+              <div class="tline">
+                <div class="ti"><div class="tiw">Bulan 5</div><div class="tit">Kelola satu pipeline rekrutmen posisi tertentu secara mandiri — dari posting hingga koordinasi offering</div></div>
+                <div class="ti"><div class="tiw">Bulan 6 (Awal)</div><div class="tit">Susun template & SOP yang bisa digunakan tim TA setelah magang: tracker kandidat, template undangan, checklist moderasi</div></div>
+                <div class="ti"><div class="tiw">Bulan 6 (Akhir)</div><div class="tit">Finalisasi laporan magang, presentasi insights & rekomendasi kepada supervisor, serah terima dokumentasi</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="container">
+    <span class="eye">Pengalaman Kerja</span>
+    <h2 class="stitle">Rekam Jejak yang <em>Membawa Saya ke Sini</em></h2>
+    <div class="sbar"></div>
+    <div class="explist">
+      <div class="eitem">
+        <div class="eperiod">Agt 2025<br>Sekarang</div>
+        <div>
+          <div class="erole">Pengelola Toko & Customer Service</div>
+          <div class="ecomp">Toko Keluarga · Jakarta</div>
+          <p class="edesc">Mengelola pencatatan stok, rekap penjualan harian, dan pengarsipan dokumen operasional secara akurat dan konsisten. Menangani pelanggan langsung — membangun kebiasaan komunikasi responsif, ketelitian data, dan operasional tertib yang analog dengan tugas admin rekrutmen harian.</p>
+          <div class="etags"><span class="etag">Data Entry Harian</span><span class="etag">Google Sheets</span><span class="etag">Pengarsipan</span><span class="etag">Customer Handling</span></div>
+        </div>
+      </div>
+      <div class="eitem">
+        <div class="eperiod">Mar 2024<br>Agt 2025</div>
+        <div>
+          <div class="erole">Personal Assistant & Asisten Administratif</div>
+          <div class="ecomp">OS Selna Jaya — Keluarga Ekspat Jepang-China · Jakarta Selatan</div>
+          <p class="edesc">Mengelola dokumen, koordinasi jadwal, dan komunikasi profesional harian dalam Bahasa Inggris C2 selama 17 bulan. Menjadi penghubung antara pemberi kerja dan pihak eksternal — langsung relevan dengan koordinasi pengiriman undangan dan komunikasi kandidat di TA. Memelihara standar akurasi tinggi dalam lingkungan kerja dinamis.</p>
+          <div class="etags"><span class="etag">Administrasi Dokumen</span><span class="etag">English C2</span><span class="etag">Koordinasi Jadwal</span><span class="etag">Komunikasi Profesional</span></div>
+        </div>
+      </div>
+      <div class="eitem">
+        <div class="eperiod">Des 2021<br>Jan 2024</div>
+        <div>
+          <div class="erole">Administration & Business Development Officer</div>
+          <div class="ecomp">Pertamina LPG Agent · Tangerang</div>
+          <p class="edesc">Memelihara database pelanggan 2.200+ records dengan akurasi penuh — memasukkan, memperbarui, dan memvalidasi informasi secara rutin. Menyusun laporan operasional harian/mingguan/bulanan di Excel. Inisiatif customer engagement meningkatkan kepuasan 40%. Pengalaman ini adalah bukti paling konkret kemampuan saya mengelola basis data kandidat dalam skala besar.</p>
+          <div class="etags"><span class="etag">Database 2.200+ Records</span><span class="etag">Excel Pivot & VLOOKUP</span><span class="etag">Laporan Operasional</span><span class="etag">+40% Kepuasan</span></div>
+        </div>
+      </div>
+      <div class="eitem">
+        <div class="eperiod">Mar – Sep<br>2022</div>
+        <div>
+          <div class="erole">Product Management Intern</div>
+          <div class="ecomp">OpportuNest × Samsung · Remote</div>
+          <p class="edesc">Terlibat langsung dalam proses rekrutmen Xtrenship — platform internship pertama Indonesia bermitra Samsung. Mengelola data peserta, koordinasi multi-stakeholder, dan dokumentasi program via Google Sheets lintas beberapa kohort. Pengalaman end-to-end recruitment paling relevan — dari open vacancy hingga onboarding peserta.</p>
+          <div class="etags"><span class="etag">Rekrutmen End-to-End</span><span class="etag">Manajemen Data Pelamar</span><span class="etag">Program Documentation</span><span class="etag">Cross-team Coordination</span></div>
+        </div>
+      </div>
+      <div class="eitem">
+        <div class="eperiod">Mei – Nov<br>2022</div>
+        <div>
+          <div class="erole">Local Ambassador — Y20 Indonesia (G20)</div>
+          <div class="ecomp">Indonesian Youth Diplomacy · Jakarta</div>
+          <p class="edesc">Terpilih melalui proses seleksi kompetitif nasional — mengalami langsung proses TA berbasis kompetensi. Mengorganisir dan memoderasi webinar serta kegiatan komunitas nasional — keterampilan yang langsung relevan untuk memoderatori sesi seleksi dan mendampingi proses FGD di Kimia Farma.</p>
+          <div class="etags"><span class="etag">Moderasi Event</span><span class="etag">Seleksi Berbasis Kompetensi</span><span class="etag">Koordinasi Program</span></div>
+        </div>
+      </div>
+      <div class="eitem">
+        <div class="eperiod">Sep – Des<br>2023</div>
+        <div>
+          <div class="erole">Koordinator Kampanye — Keren Tanpa Plastik</div>
+          <div class="ecomp">Teensgogreen × Ancol · Jakarta</div>
+          <p class="edesc">Mengelola basis data registrasi 1.325+ peserta via Google Sheets, memperbarui dan memvalidasi informasi secara akurat sepanjang program. Menyusun laporan kegiatan untuk pemangku kepentingan. Mencapai jangkauan 150.000+ pengguna digital — kemampuan koordinasi skala besar yang relevan untuk mengelola alur rekrutmen volume tinggi.</p>
+          <div class="etags"><span class="etag">Database 1.325+ Peserta</span><span class="etag">Google Sheets</span><span class="etag">Laporan Kegiatan</span><span class="etag">150K+ Reach</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-sec" id="skills">
+  <div class="container">
+    <div class="sc">
+      <span class="eye">Kompetensi</span>
+      <h2 class="stitle">Skill yang Saya Bawa ke <em>Kimia Farma</em></h2>
+      <div class="sbar" style="margin:0 auto 3rem;"></div>
+    </div>
+    <div class="skgrid">
+      <div class="skgroup">
+        <h4>Talent Acquisition</h4>
+        <div class="skrow"><div class="sktop"><span class="sklbl">End-to-end Rekrutmen</span><span class="skpct">88%</span></div><div class="sktrack"><div class="skfill" style="width:88%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Manajemen Data Pelamar</span><span class="skpct">93%</span></div><div class="sktrack"><div class="skfill" style="width:93%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Database Kandidat</span><span class="skpct">92%</span></div><div class="sktrack"><div class="skfill" style="width:92%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Sourcing & Screening CV</span><span class="skpct">85%</span></div><div class="sktrack"><div class="skfill" style="width:85%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Moderasi Seleksi</span><span class="skpct">83%</span></div><div class="sktrack"><div class="skfill" style="width:83%"></div></div></div>
+      </div>
+      <div class="skgroup">
+        <h4>Administrasi HR</h4>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Pengelolaan Dokumen</span><span class="skpct">91%</span></div><div class="sktrack"><div class="skfill" style="width:91%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Pembuatan Laporan</span><span class="skpct">89%</span></div><div class="sktrack"><div class="skfill" style="width:89%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Pengarsipan & Filing</span><span class="skpct">90%</span></div><div class="sktrack"><div class="skfill" style="width:90%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Koordinasi Kegiatan Rekrutmen</span><span class="skpct">85%</span></div><div class="sktrack"><div class="skfill" style="width:85%"></div></div></div>
+      </div>
+      <div class="skgroup">
+        <h4>Tools & Teknologi</h4>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Google Sheets</span><span class="skpct">90%</span></div><div class="sktrack"><div class="skfill" style="width:90%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Excel (Pivot, VLOOKUP)</span><span class="skpct">85%</span></div><div class="sktrack"><div class="skfill" style="width:85%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Google Drive & Docs</span><span class="skpct">91%</span></div><div class="sktrack"><div class="skfill" style="width:91%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">PowerPoint & Canva</span><span class="skpct">83%</span></div><div class="sktrack"><div class="skfill" style="width:83%"></div></div></div>
+      </div>
+      <div class="skgroup">
+        <h4>Bahasa & Interpersonal</h4>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Bahasa Indonesia</span><span class="skpct">Native</span></div><div class="sktrack"><div class="skfill" style="width:100%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">English C2 (EF SET 80)</span><span class="skpct">95%</span></div><div class="sktrack"><div class="skfill" style="width:95%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Komunikasi Interpersonal</span><span class="skpct">90%</span></div><div class="sktrack"><div class="skfill" style="width:90%"></div></div></div>
+        <div class="skrow"><div class="sktop"><span class="sklbl">Kerjasama Tim</span><span class="skpct">88%</span></div><div class="sktrack"><div class="skfill" style="width:88%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section class="certs" id="certs">
+  <div class="container">
+    <div class="sc">
+      <span class="eye">Sertifikasi</span>
+      <h2 class="stitle">Bukti Komitmen <em>Pengembangan Diri</em></h2>
+      <div class="sbar" style="margin:0 auto 2.5rem;"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="certcard"><div class="certicon ci-g">🎯</div><div><h4>Talent Acquisition</h4><p>HRCI / Coursera · April 2026</p></div></div>
+      <div class="certcard"><div class="certicon ci-t">🌐</div><div><h4>Diversity & Inclusion</h4><p>ADP / Coursera · April 2026</p></div></div>
+      <div class="certcard"><div class="certicon ci-g">🧩</div><div><h4>Understanding Diversity & Inclusion</h4><p>Univ. Western Australia / Coursera · 2026</p></div></div>
+      <div class="certcard"><div class="certicon ci-gold">📊</div><div><h4>Data Analyst</h4><p>Digitalent Kominfo × DQLab · Beasiswa 2022</p></div></div>
+      <div class="certcard"><div class="certicon ci-gold">📈</div><div><h4>Business Intelligence Analyst</h4><p>Digitalent Kominfo × Binar Academy · 2023</p></div></div>
+      <div class="certcard"><div class="certicon ci-t">📋</div><div><h4>Foundations of Project Management</h4><p>Google / Coursera · 2021</p></div></div>
+      <div class="certcard"><div class="certicon ci-g">💡</div><div><h4>Digital Marketing (Skor 100)</h4><p>Google Digital Garage · 2023</p></div></div>
+      <div class="certcard"><div class="certicon ci-gold">🏆</div><div><h4>Juara Ide Terbaik</h4><p>Dompet Dhuafa National Volunteer 2023</p></div></div>
+      <div class="certcard"><div class="certicon ci-t">🥉</div><div><h4>Juara 3 — BLU Celebration</h4><p>BCA Mission Challenge · 2023</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="ctinner">
+      <h2>Firdatul Janiah</h2>
+      <p>Talent Acquisition Intern Candidate · PT Kimia Farma Tbk<br>Fatwamati, Jakarta Selatan · Bersedia WFO Jakarta Pusat</p>
+      <ul class="ctlinks">
+        <li><a href="https://wa.me/6281285192910" target="_blank">📞 (+62) 812-8519-2910 · WhatsApp</a></li>
+        <li><a href="https://mail.google.com/mail/?view=cm&to=fjaniah24@gmail.com" target="_blank">✉️ fjaniah24@gmail.com</a></li>
+        <li><a href="https://linkedin.com/in/firdatuljaniah" target="_blank">🔗 linkedin.com/in/firdatuljaniah</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Firdatul Janiah &nbsp;·&nbsp; Portfolio untuk Posisi Talent Acquisition Intern · PT Kimia Farma Tbk
+</footer>
+
+</body>
+</html>
